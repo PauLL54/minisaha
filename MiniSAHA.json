@@ -353,7 +353,6 @@
             "927f06d4fc17c7c8",
             "482b01a57ffa51bb",
             "8100b946aa3dff66",
-            "bc5f17bf84e93622",
             "e9b7cf3d9c458ceb"
         ],
         "x": 14,
@@ -1558,10 +1557,10 @@
         "name": "Default Theme",
         "colors": {
             "surface": "#087d10",
-            "primary": "#0094ce",
-            "bgPage": "#0d19c9",
-            "groupBg": "#0d19c9",
-            "groupOutline": "#0d19c9"
+            "primary": "#087d10",
+            "bgPage": "#ffffff",
+            "groupBg": "#ffffff",
+            "groupOutline": "#ffffff"
         },
         "sizes": {
             "density": "default",
@@ -1604,8 +1603,8 @@
         ],
         "order": 1,
         "className": "",
-        "visible": true,
-        "disabled": false
+        "visible": "true",
+        "disabled": "false"
     },
     {
         "id": "ab8f5143a421d4e8",
@@ -3811,7 +3810,7 @@
         "z": "a380efb730bea147",
         "g": "2ce41e3897fb35ce",
         "name": "Log user info",
-        "func": "// Een enkele keer komt het voor dat de telefoon wisselt tussen 2 wifi netwerken in huis.\n// Het gevolg kan zijn dat de telefoon 2 verschillende IP adressen heeft.\nconst ssidList = msg.payload.split('\\n').slice(0, 6).join('\\n'); // alleen de eerste 5 ssids\n\nlet emailContacten = 0;\nlet e1 = global.get(\"EmailSleutelbewaarder1\") ?? \"\";\nlet e2 = global.get(\"EmailSleutelbewaarder2\") ?? \"\";\nlet e3 = global.get(\"EmailSleutelbewaarder3\") ?? \"\";\nif (e1 != \"\") emailContacten++;\nif (e2 != \"\") emailContacten++;\nif (e3 != \"\") emailContacten++;\n\nlet smsContacten = 0;\nlet s1 = global.get(\"MobielContact1\") ?? \"\";\nlet s2 = global.get(\"MobielContact2\") ?? \"\";\nlet s3 = global.get(\"MobielContact3\") ?? \"\";\nif (s1 != \"\") smsContacten++;\nif (s2 != \"\") smsContacten++;\nif (s3 != \"\") smsContacten++;\n\nlet licenseSMS = global.get(\"LicenseSMS\") ?? \"\";\n\nlet dependencies = global.get(\"DependenciesCurrent\") ?? \"\";\nlet dependenciesCurrent = \"\"\nfor (const value of dependencies) {\n  dependenciesCurrent += value + \", \";\n}\n\nlet instellingen = global.get(\"TijdOKOchtend\") + \", \" + global.get(\"TijdOKAvond\") + \", \"  + global.get(\"Herinnering\") + \", \" + global.get(\"MeldPeriodeInMinuten\");\n\nmsg.topic = \"Debug info: MiniSAHA \" + global.get(\"SerialCRC32\");\n\nmsg.payload = \n  \"\\nVoornaam gebruiker:       \" + global.get(\"VoornaamGebruiker\") +\n  \"\\nEmail gebruiker:          \" + (global.get(\"EmailGebruiker\") ?? \"\") +\n  \"\\nSoftware version:         \" + global.get(\"version\") +\n  \"\\nRaspberry Pi model:       \" + global.get(\"RaspberryPiModel\") +\n  \"\\nRaspberry Pi ID:          \" + global.get(\"SerialCRC32\") +\n  \"\\nRaspberry Pi IP adres:    \" + global.get(\"IP_host\") +\n  \"\\nTijdOpenApp:              \" + (global.get(\"TijdOpenApp\") ?? \"\") +\n  \"\\nInstellingen:             \" + instellingen +\n  \"\\nTijdOKAvondEnabled:       \" + (global.get(\"TijdOKAvondEnabled\") ?? false)  +\n  \"\\nBluetoothSoundOchtend:    \" + (global.get(\"BluetoothSoundOchtend\") ?? false) +\n  \"\\nBluetoothSoundAvond:      \" + (global.get(\"BluetoothSoundAvond\") ?? false) +\n  \"\\nBrowser:                  \" + global.get(\"Browser\") +\n  \"\\nPingCount:                \" + global.get(\"PingCount\") +\n  \"\\nPingFault:                \" + (global.get(\"PingFault\") ?? 0) +\n  \"\\nLastPingTest:             \" + (global.get(\"LastPingTest\") ?? \"\") +\n  \"\\nSMS license:              \" + (licenseSMS != \"\") +\n  \"\\nSMS credits:              \" + (global.get(\"SmsCredits\") ?? \"\") +\n  \"\\nSMS contacten:            \" + smsContacten +\n  \"\\nEmail contacten:          \" + emailContacten +\n  \"\\nInformContactsOnAbsents:  \" + (global.get(\"InformContactsOnAbsents\") ?? false) + \n  \"\\nOvertijdBerichtVerstuurd: \" + (global.get(\"OvertijdBerichtVerstuurd\") ?? false) +\n  \"\\n\" +\n  \"\\nLaatste melding contact:  \" + (global.get(\"meldingContact\") ?? 0) +\n  \"\\nUsageNietAfgemeld:        \" + (global.get(\"UsageNietAfgemeld\") ?? 0) +\n  \"\\nUsageNietOK:              \" + (global.get(\"UsageNietOK\") ?? 0) +\n  \"\\nUsageOverTijdAfgemeld:    \" + (global.get(\"UsageOverTijdAfgemeld\") ?? 0) +\n  \"\\nUsageAlarm:               \" + (global.get(\"UsageAlarm\") ?? 0) +\n  \"\\nUsageAlarmCanceled:       \" + (global.get(\"UsageAlarmCanceled\") ?? 0) +\n  \"\\nUsageSpeakerOff:          \" + (global.get(\"UsageSpeakerOff\") ?? 0) +\n  \"\\nUsageIsOkAuto:            \" + (global.get(\"UsageIsOkAuto\") ?? 0) +\n  \"\\nUsageIsOkVoorMelding:     \" + (global.get(\"UsageIsOkVoorMelding\") ?? 0) +\n  \"\\n\" +\n  \"\\nDependenciesCurrent:     \" + dependenciesCurrent +\n  \"\\n\\n\" +\n  ssidList;\n\n\nvar tijd_nu = global.get(\"getTime\")();\nnode.status({ text: \"Send: \" + tijd_nu });\nreturn msg;",
+        "func": "// Een enkele keer komt het voor dat de telefoon wisselt tussen 2 wifi netwerken in huis.\n// Het gevolg kan zijn dat de telefoon 2 verschillende IP adressen heeft.\n//const ssidList = msg.payload.split('\\n').slice(0, 6).join('\\n'); // alleen de eerste 5 ssids\n\nlet emailContacten = 0;\nlet e1 = global.get(\"EmailSleutelbewaarder1\") ?? \"\";\nlet e2 = global.get(\"EmailSleutelbewaarder2\") ?? \"\";\nlet e3 = global.get(\"EmailSleutelbewaarder3\") ?? \"\";\nif (e1 != \"\") emailContacten++;\nif (e2 != \"\") emailContacten++;\nif (e3 != \"\") emailContacten++;\n\nlet smsContacten = 0;\nlet s1 = global.get(\"MobielContact1\") ?? \"\";\nlet s2 = global.get(\"MobielContact2\") ?? \"\";\nlet s3 = global.get(\"MobielContact3\") ?? \"\";\nif (s1 != \"\") smsContacten++;\nif (s2 != \"\") smsContacten++;\nif (s3 != \"\") smsContacten++;\n\nlet licenseSMS = global.get(\"LicenseSMS\") ?? \"\";\n\nlet dependencies = global.get(\"DependenciesCurrent\") ?? \"\";\nlet dependenciesCurrent = \"\"\nfor (const value of dependencies) {\n  dependenciesCurrent += value + \", \";\n}\n\nlet instellingen = global.get(\"TijdOKOchtend\") + \", \" + global.get(\"TijdOKAvond\") + \", \"  + global.get(\"Herinnering\") + \", \" + global.get(\"MeldPeriodeInMinuten\");\n\nmsg.topic = \"Debug info: MiniSAHA \" + global.get(\"SerialCRC32\");\n\nmsg.payload = \n  \"\\nVoornaam gebruiker:       \" + global.get(\"VoornaamGebruiker\") +\n  \"\\nEmail gebruiker:          \" + (global.get(\"EmailGebruiker\") ?? \"\") +\n  \"\\nSoftware version:         \" + global.get(\"version\") +\n  \"\\nRaspberry Pi model:       \" + global.get(\"RaspberryPiModel\") +\n  \"\\nRaspberry Pi ID:          \" + global.get(\"SerialCRC32\") +\n  \"\\nRaspberry Pi IP adres:    \" + global.get(\"IP_host\") +\n  \"\\nTijdOpenApp:              \" + (global.get(\"TijdOpenApp\") ?? \"\") +\n  \"\\nInstellingen:             \" + instellingen +\n  \"\\nTijdOKAvondEnabled:       \" + (global.get(\"TijdOKAvondEnabled\") ?? false)  +\n  \"\\nBluetoothSoundOchtend:    \" + (global.get(\"BluetoothSoundOchtend\") ?? false) +\n  \"\\nBluetoothSoundAvond:      \" + (global.get(\"BluetoothSoundAvond\") ?? false) +\n  \"\\nBrowser:                  \" + global.get(\"Browser\") +\n  \"\\nPingCount:                \" + global.get(\"PingCount\") +\n  \"\\nPingFault:                \" + (global.get(\"PingFault\") ?? 0) +\n  \"\\nLastPingTest:             \" + (global.get(\"LastPingTest\") ?? \"\") +\n  \"\\nSMS license:              \" + (licenseSMS != \"\") +\n  \"\\nSMS credits:              \" + (global.get(\"SmsCredits\") ?? \"\") +\n  \"\\nSMS contacten:            \" + smsContacten +\n  \"\\nEmail contacten:          \" + emailContacten +\n  \"\\nInformContactsOnAbsents:  \" + (global.get(\"InformContactsOnAbsents\") ?? false) + \n  \"\\nOvertijdBerichtVerstuurd: \" + (global.get(\"OvertijdBerichtVerstuurd\") ?? false) +\n  \"\\n\" +\n  \"\\nLaatste melding contact:  \" + (global.get(\"meldingContact\") ?? 0) +\n  \"\\nUsageNietAfgemeld:        \" + (global.get(\"UsageNietAfgemeld\") ?? 0) +\n  \"\\nUsageNietOK:              \" + (global.get(\"UsageNietOK\") ?? 0) +\n  \"\\nUsageOverTijdAfgemeld:    \" + (global.get(\"UsageOverTijdAfgemeld\") ?? 0) +\n  \"\\nUsageAlarm:               \" + (global.get(\"UsageAlarm\") ?? 0) +\n  \"\\nUsageAlarmCanceled:       \" + (global.get(\"UsageAlarmCanceled\") ?? 0) +\n  \"\\nUsageSpeakerOff:          \" + (global.get(\"UsageSpeakerOff\") ?? 0) +\n  \"\\nUsageIsOkAuto:            \" + (global.get(\"UsageIsOkAuto\") ?? 0) +\n  \"\\nUsageIsOkVoorMelding:     \" + (global.get(\"UsageIsOkVoorMelding\") ?? 0) +\n  \"\\n\" +\n  \"\\nDependenciesCurrent:     \" + dependenciesCurrent +\n  \"\\n\\n\" ;\n  //ssidList;\n\n\nvar tijd_nu = global.get(\"getTime\")();\nnode.status({ text: \"Send: \" + tijd_nu });\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -4324,7 +4323,8 @@
         "y": 1640,
         "wires": [
             [
-                "8100b946aa3dff66"
+                "8100b946aa3dff66",
+                "7d7d5d76c7d50c52"
             ]
         ]
     },
@@ -4454,6 +4454,7 @@
         "id": "8100b946aa3dff66",
         "type": "exec",
         "z": "a380efb730bea147",
+        "d": true,
         "g": "2ce41e3897fb35ce",
         "command": "nmcli dev wifi",
         "addpay": "",
@@ -4464,43 +4465,13 @@
         "oldrc": false,
         "name": "",
         "x": 410,
-        "y": 1640,
+        "y": 1680,
         "wires": [
             [
                 "7d7d5d76c7d50c52"
             ],
             [],
             []
-        ]
-    },
-    {
-        "id": "bc5f17bf84e93622",
-        "type": "inject",
-        "z": "a380efb730bea147",
-        "g": "2ce41e3897fb35ce",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 240,
-        "y": 1700,
-        "wires": [
-            [
-                "8100b946aa3dff66"
-            ]
         ]
     },
     {
@@ -4720,7 +4691,7 @@
         "style": true,
         "font": "",
         "fontSize": "20",
-        "color": "#ffffff",
+        "color": "#000000",
         "wrapText": true,
         "className": "TextNode",
         "value": "payload",
@@ -4745,7 +4716,7 @@
         "style": true,
         "font": "",
         "fontSize": "20",
-        "color": "#ffffff",
+        "color": "#000000",
         "wrapText": true,
         "className": "TextNode",
         "value": "payload",
@@ -4770,7 +4741,7 @@
         "style": true,
         "font": "",
         "fontSize": "20",
-        "color": "#ffff00",
+        "color": "#000000",
         "wrapText": false,
         "className": "",
         "value": "payload",
@@ -5605,7 +5576,7 @@
         "label": "",
         "format": "{{msg.payload}}",
         "layout": "row-left",
-        "style": true,
+        "style": false,
         "font": "",
         "fontSize": "20",
         "color": "#ffffff",
@@ -8609,7 +8580,7 @@
         "style": true,
         "font": "",
         "fontSize": "18",
-        "color": "#ffffff",
+        "color": "#000000",
         "wrapText": false,
         "className": "",
         "value": "payload",
@@ -8754,7 +8725,7 @@
         "style": true,
         "font": "",
         "fontSize": "18",
-        "color": "#ffffff",
+        "color": "#000000",
         "wrapText": false,
         "className": "",
         "value": "payload",
@@ -9643,7 +9614,7 @@
         "style": true,
         "font": "",
         "fontSize": "20",
-        "color": "#ffffff",
+        "color": "#000000",
         "wrapText": true,
         "className": "",
         "value": "payload",
@@ -10717,7 +10688,7 @@
         "style": true,
         "font": "",
         "fontSize": "18",
-        "color": "#ffffff",
+        "color": "#000000",
         "wrapText": false,
         "className": "",
         "value": "payload",
@@ -10946,7 +10917,7 @@
         "style": true,
         "font": "",
         "fontSize": "18",
-        "color": "#ffffff",
+        "color": "#000000",
         "wrapText": false,
         "className": "",
         "value": "payload",
@@ -11525,7 +11496,7 @@
             "#c5b0d5"
         ],
         "textColor": [
-            "#ffffff"
+            "#000000"
         ],
         "textColorDefault": false,
         "gridColor": [
@@ -11799,7 +11770,7 @@
         "style": true,
         "font": "",
         "fontSize": "18",
-        "color": "#ffffff",
+        "color": "#000000",
         "wrapText": false,
         "className": "",
         "value": "payload",
@@ -12051,7 +12022,7 @@
         "style": true,
         "font": "",
         "fontSize": "18",
-        "color": "#ffffff",
+        "color": "#000000",
         "wrapText": false,
         "className": "",
         "value": "payload",
@@ -12638,7 +12609,7 @@
         "style": true,
         "font": "",
         "fontSize": "18",
-        "color": "#ffffff",
+        "color": "#000000",
         "wrapText": false,
         "className": "",
         "value": "payload",
