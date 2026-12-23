@@ -1504,31 +1504,6 @@
         "h": 422
     },
     {
-        "id": "4dc99a4a9e8f2382",
-        "type": "group",
-        "z": "eb60a9ea21d42f29",
-        "style": {
-            "stroke": "#999999",
-            "stroke-opacity": "1",
-            "fill": "none",
-            "fill-opacity": "1",
-            "label": true,
-            "label-position": "nw",
-            "color": "#a4a4a4"
-        },
-        "nodes": [
-            "a7eee31d25c68dbd",
-            "ad75a799022af4fb",
-            "9a850943b47a6c21",
-            "e1866e19704e3229",
-            "38aacc9f19667304"
-        ],
-        "x": 674,
-        "y": 879,
-        "w": 432,
-        "h": 229.5
-    },
-    {
         "id": "0839f7b4c0cbb0a8",
         "type": "mqtt-broker",
         "name": "",
@@ -3839,7 +3814,7 @@
         "z": "a380efb730bea147",
         "g": "2ce41e3897fb35ce",
         "name": "Log user info",
-        "func": "// Een enkele keer komt het voor dat de telefoon wisselt tussen 2 wifi netwerken in huis.\n// Het gevolg kan zijn dat de telefoon 2 verschillende IP adressen heeft.\n// Een exec node is dan nodig met commando: nmcli dev wifi\n//const ssidList = msg.payload.split('\\n').slice(0, 6).join('\\n'); // alleen de eerste 5 ssids\n\nlet emailContacten = 0;\nlet e1 = global.get(\"EmailSleutelbewaarder1\") ?? \"\";\nlet e2 = global.get(\"EmailSleutelbewaarder2\") ?? \"\";\nlet e3 = global.get(\"EmailSleutelbewaarder3\") ?? \"\";\nif (e1 != \"\") emailContacten++;\nif (e2 != \"\") emailContacten++;\nif (e3 != \"\") emailContacten++;\n\nlet smsContacten = 0;\nlet s1 = global.get(\"MobielContact1\") ?? \"\";\nlet s2 = global.get(\"MobielContact2\") ?? \"\";\nlet s3 = global.get(\"MobielContact3\") ?? \"\";\nif (s1 != \"\") smsContacten++;\nif (s2 != \"\") smsContacten++;\nif (s3 != \"\") smsContacten++;\n\nlet licenseSMS = global.get(\"LicenseSMS\") ?? \"\";\n\nlet dependencies = global.get(\"DependenciesCurrent\") ?? \"\";\nlet dependenciesCurrent = \"\"\nfor (const value of dependencies) {\n  dependenciesCurrent += value + \", \";\n}\n\nlet instellingen = global.get(\"TijdOKOchtend\") + \", \" + global.get(\"TijdOKAvond\") + \", \"  + global.get(\"Herinnering\") + \", \" + global.get(\"MeldPeriodeInMinuten\");\n\nmsg.topic = \"Debug info: MiniSAHA \" + global.get(\"SerialCRC32\");\n\nmsg.payload = \n  \"\\nVoornaam gebruiker:        \" + global.get(\"VoornaamGebruiker\") +\n  \"\\nEmail gebruiker:           \" + (global.get(\"EmailGebruiker\") ?? \"\") +\n  \"\\nSoftware version:          \" + global.get(\"version\") +\n  \"\\nRaspberry Pi model:        \" + global.get(\"RaspberryPiModel\") +\n  \"\\nRaspberry Pi ID:           \" + global.get(\"SerialCRC32\") +\n  \"\\nRaspberry Pi IP adres:     \" + global.get(\"IP_host\") +\n  \"\\nMobiel IP:                 \" + (global.get(\"IP_Mobiel\") ?? \"\") +\n  \"\\nMobiel IP old:             \" + (global.get(\"IP_MobielChanged\") ?? \"\") +\n  \"\\nTijdOpenApp:               \" + (global.get(\"TijdOpenApp\") ?? \"\") +\n  \"\\nTijdJaPressed:             \" + (global.get(\"TijdJaPressed\") ?? \"\") +\n  \"\\nInstellingen:              \" + instellingen +\n  \"\\nTijdOKAvondEnabled:        \" + (global.get(\"TijdOKAvondEnabled\") ?? false)  +\n  \"\\nBluetoothSoundOchtend:     \" + (global.get(\"BluetoothSoundOchtend\") ?? false) +\n  \"\\nBluetoothSoundAvond:       \" + (global.get(\"BluetoothSoundAvond\") ?? false) +\n  \"\\nBluetoothSpeakerConnected: \" + (global.get(\"BluetoothSpeakerConnected\") ?? false) +\n  \"\\nBluetoothSpeakerStrength:  \" + (global.get(\"BluetoothSpeakerStrength\") ?? 0) +\n  \"\\nBrowser:                   \" + global.get(\"Browser\") +\n  \"\\nPingCount:                 \" + global.get(\"PingCount\") +\n  \"\\nPingFault:                 \" + (global.get(\"PingFault\") ?? 0) +\n  \"\\nLastPingTest:              \" + (global.get(\"LastPingTest\") ?? \"\") +\n  \"\\nSMS license:               \" + (licenseSMS != \"\") +\n  \"\\nSMS credits:               \" + (global.get(\"SmsCredits\") ?? \"\") +\n  \"\\nSMS contacten:             \" + smsContacten +\n  \"\\nEmail contacten:           \" + emailContacten +\n  \"\\nInformContactsOnAbsents:   \" + (global.get(\"InformContactsOnAbsents\") ?? false) + \n  \"\\nOvertijdBerichtVerstuurd:  \" + (global.get(\"OvertijdBerichtVerstuurd\") ?? false) +\n  \"\\n\" +\n  \"\\nLaatste melding contact:   \" + (global.get(\"meldingContact\") ?? 0) +\n  \"\\nUsageNietAfgemeld:         \" + (global.get(\"UsageNietAfgemeld\") ?? 0) +\n  \"\\nUsageNietOK:               \" + (global.get(\"UsageNietOK\") ?? 0) +\n  \"\\nUsageOverTijdAfgemeld:     \" + (global.get(\"UsageOverTijdAfgemeld\") ?? 0) +\n  \"\\nUsageAlarm:                \" + (global.get(\"UsageAlarm\") ?? 0) +\n  \"\\nUsageAlarmCanceled:        \" + (global.get(\"UsageAlarmCanceled\") ?? 0) +\n  \"\\nUsageSpeakerOff:           \" + (global.get(\"UsageSpeakerOff\") ?? 0) +\n  \"\\nUsageIsOkAuto:             \" + (global.get(\"UsageIsOkAuto\") ?? 0) +\n  \"\\nUsageIsOkVoorMelding:      \" + (global.get(\"UsageIsOkVoorMelding\") ?? 0) +\n  \"\\n\" +\n // \"\\nDependenciesCurrent:     \" + dependenciesCurrent +\n  \"\\n\\n\" ;\n  //ssidList;\n\n\nvar tijd_nu = global.get(\"getTime\")();\nnode.status({ text: \"Send: \" + tijd_nu });\nreturn msg;",
+        "func": "// Een enkele keer komt het voor dat de telefoon wisselt tussen 2 wifi netwerken in huis.\n// Het gevolg kan zijn dat de telefoon 2 verschillende IP adressen heeft.\n// Een exec node is dan nodig met commando: nmcli dev wifi\n//const ssidList = msg.payload.split('\\n').slice(0, 6).join('\\n'); // alleen de eerste 5 ssids\n\nlet emailContacten = 0;\nlet e1 = global.get(\"EmailSleutelbewaarder1\") ?? \"\";\nlet e2 = global.get(\"EmailSleutelbewaarder2\") ?? \"\";\nlet e3 = global.get(\"EmailSleutelbewaarder3\") ?? \"\";\nif (e1 != \"\") emailContacten++;\nif (e2 != \"\") emailContacten++;\nif (e3 != \"\") emailContacten++;\n\nlet smsContacten = 0;\nlet s1 = global.get(\"MobielContact1\") ?? \"\";\nlet s2 = global.get(\"MobielContact2\") ?? \"\";\nlet s3 = global.get(\"MobielContact3\") ?? \"\";\nif (s1 != \"\") smsContacten++;\nif (s2 != \"\") smsContacten++;\nif (s3 != \"\") smsContacten++;\n\nlet licenseSMS = global.get(\"LicenseSMS\") ?? \"\";\n\nlet dependencies = global.get(\"DependenciesCurrent\") ?? \"\";\nlet dependenciesCurrent = \"\"\nfor (const value of dependencies) {\n  dependenciesCurrent += value + \", \";\n}\n\nlet instellingen = global.get(\"TijdOKOchtend\") + \", \" + global.get(\"TijdOKAvond\") + \", \"  + global.get(\"Herinnering\") + \", \" + global.get(\"MeldPeriodeInMinuten\");\n\nmsg.topic = \"Debug info: MiniSAHA \" + global.get(\"SerialCRC32\");\n\nmsg.payload = \n  \"\\nVoornaam gebruiker:        \" + global.get(\"VoornaamGebruiker\") +\n  \"\\nEmail gebruiker:           \" + (global.get(\"EmailGebruiker\") ?? \"\") +\n  \"\\nSoftware version:          \" + global.get(\"version\") +\n  \"\\nRaspberry Pi model:        \" + global.get(\"RaspberryPiModel\") +\n  \"\\nRaspberry Pi ID:           \" + global.get(\"SerialCRC32\") +\n  \"\\nRaspberry Pi IP adres:     \" + global.get(\"IP_host\") +\n  \"\\nMobiel IP:                 \" + (global.get(\"IP_Mobiel\") ?? \"\") +\n  \"\\nMobiel IP old:             \" + (global.get(\"IP_MobielChanged\") ?? \"\") +\n  \"\\nTijdOpenApp:               \" + (global.get(\"TijdOpenApp\") ?? \"\") +\n  \"\\nTijdJaPressed:             \" + (global.get(\"TijdJaPressed\") ?? \"\") +\n  \"\\nInstellingen:              \" + instellingen +\n  \"\\nTijdOKAvondEnabled:        \" + (global.get(\"TijdOKAvondEnabled\") ?? false)  +\n  \"\\nBluetoothSoundOchtend:     \" + (global.get(\"BluetoothSoundOchtend\") ?? false) +\n  \"\\nBluetoothSoundAvond:       \" + (global.get(\"BluetoothSoundAvond\") ?? false) +\n  \"\\nBluetoothSpeakerConnected: \" + (global.get(\"BluetoothSpeakerConnected\") ?? false) +\n  \"\\nBrowser:                   \" + global.get(\"Browser\") +\n  \"\\nPingCount:                 \" + global.get(\"PingCount\") +\n  \"\\nPingFault:                 \" + (global.get(\"PingFault\") ?? 0) +\n  \"\\nLastPingTest:              \" + (global.get(\"LastPingTest\") ?? \"\") +\n  \"\\nSMS license:               \" + (licenseSMS != \"\") +\n  \"\\nSMS credits:               \" + (global.get(\"SmsCredits\") ?? \"\") +\n  \"\\nSMS contacten:             \" + smsContacten +\n  \"\\nEmail contacten:           \" + emailContacten +\n  \"\\nInformContactsOnAbsents:   \" + (global.get(\"InformContactsOnAbsents\") ?? false) + \n  \"\\nOvertijdBerichtVerstuurd:  \" + (global.get(\"OvertijdBerichtVerstuurd\") ?? false) +\n  \"\\n\" +\n  \"\\nLaatste melding contact:   \" + (global.get(\"meldingContact\") ?? 0) +\n  \"\\nUsageNietAfgemeld:         \" + (global.get(\"UsageNietAfgemeld\") ?? 0) +\n  \"\\nUsageNietOK:               \" + (global.get(\"UsageNietOK\") ?? 0) +\n  \"\\nUsageOverTijdAfgemeld:     \" + (global.get(\"UsageOverTijdAfgemeld\") ?? 0) +\n  \"\\nUsageAlarm:                \" + (global.get(\"UsageAlarm\") ?? 0) +\n  \"\\nUsageAlarmCanceled:        \" + (global.get(\"UsageAlarmCanceled\") ?? 0) +\n  \"\\nUsageSpeakerOff:           \" + (global.get(\"UsageSpeakerOff\") ?? 0) +\n  \"\\nUsageIsOkAuto:             \" + (global.get(\"UsageIsOkAuto\") ?? 0) +\n  \"\\nUsageIsOkVoorMelding:      \" + (global.get(\"UsageIsOkVoorMelding\") ?? 0) +\n  \"\\n\" +\n // \"\\nDependenciesCurrent:     \" + dependenciesCurrent +\n  \"\\n\\n\" ;\n  //ssidList;\n\n\nvar tijd_nu = global.get(\"getTime\")();\nnode.status({ text: \"Send: \" + tijd_nu });\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -12771,112 +12746,6 @@
                 "42e166424f077b27"
             ]
         ]
-    },
-    {
-        "id": "a7eee31d25c68dbd",
-        "type": "inject",
-        "z": "eb60a9ea21d42f29",
-        "g": "4dc99a4a9e8f2382",
-        "name": "Regularly",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "60",
-        "crontab": "",
-        "once": true,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 790,
-        "y": 980,
-        "wires": [
-            [
-                "ad75a799022af4fb"
-            ]
-        ]
-    },
-    {
-        "id": "ad75a799022af4fb",
-        "type": "function",
-        "z": "eb60a9ea21d42f29",
-        "g": "4dc99a4a9e8f2382",
-        "name": "Bluetooth sterkte",
-        "func": "const mac = global.get(\"BluetoothMac\");\nif (mac === \"\") return;\n\nmsg.payload = \"sudo btmgmt conn-info \" + mac;\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 990,
-        "y": 980,
-        "wires": [
-            [
-                "9a850943b47a6c21"
-            ]
-        ]
-    },
-    {
-        "id": "9a850943b47a6c21",
-        "type": "exec",
-        "z": "eb60a9ea21d42f29",
-        "g": "4dc99a4a9e8f2382",
-        "command": "",
-        "addpay": "payload",
-        "append": "",
-        "useSpawn": "false",
-        "timer": "",
-        "winHide": false,
-        "oldrc": false,
-        "name": "",
-        "x": 830,
-        "y": 1060,
-        "wires": [
-            [
-                "e1866e19704e3229"
-            ],
-            [],
-            []
-        ]
-    },
-    {
-        "id": "e1866e19704e3229",
-        "type": "function",
-        "z": "eb60a9ea21d42f29",
-        "g": "4dc99a4a9e8f2382",
-        "name": "Parse",
-        "func": "const raw = (msg.payload || '').toString().trim();\n\n// voorbeeldoutput:\n// Connection Information for 9B:F3:A6:A0:BE:13 (BR/EDR)\n//     RSSI -19    TX power 12    maximum TX power 12\n\nconst result = {\n    raw: raw,\n    mac: null,\n    transport: null,\n    rssi: null,\n    txPower: null,\n    maxTxPower: null,\n    timestamp: new Date().toISOString()\n};\n\nconst macMatch = raw.match(/([0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2}){4})/);\nif (macMatch) result.mac = macMatch[1].toUpperCase();\n\nconst trMatch = raw.match(/\\((BR\\/EDR|LE)\\)/i);\nif (trMatch) result.transport = trMatch[1];\n\nconst rssiMatch = raw.match(/RSSI\\s+(-?\\d+)/i);\nif (rssiMatch) result.rssi = parseInt(rssiMatch[1], 10);\n\nconst txMatch = raw.match(/TX power\\s+(-?\\d+)/i);\nif (txMatch) result.txPower = parseInt(txMatch[1], 10);\n\nconst maxTxMatch = raw.match(/maximum TX power\\s+(-?\\d+)/i);\nif (maxTxMatch) result.maxTxPower = parseInt(maxTxMatch[1], 10);\n\nif (result.rssi === null) {\n    node.warn('Kon RSSI niet parsen. Output: ' + raw);\n    msg.payload = { error: 'parse_failed', raw: raw };\n} else {\n    result.quality =\n        result.rssi > -40 ? 'uitstekend' :\n            result.rssi > -60 ? 'goed' :\n                result.rssi > -75 ? 'matig' : 'zwak';\n\n    msg.payload = result;\n}\n\nmsg.topic = \"BT speaker\";\nmsg.payload = - result.rssi;\nglobal.set(\"BluetoothSpeakerStrength\", result.rssi);\nnode.status({ text: msg.payload });\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 970,
-        "y": 1060,
-        "wires": [
-            [
-                "b0067e5db1bb638b"
-            ]
-        ]
-    },
-    {
-        "id": "38aacc9f19667304",
-        "type": "comment",
-        "z": "eb60a9ea21d42f29",
-        "g": "4dc99a4a9e8f2382",
-        "name": "Get Bluetooth Speaker strength",
-        "info": "",
-        "x": 830,
-        "y": 920,
-        "wires": []
     },
     {
         "id": "0af8df52052ef366",
